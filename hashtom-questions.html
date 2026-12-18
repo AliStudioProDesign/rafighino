@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گروه رفع اشکال هشتم | رفیقینو</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Vazirmatn,sans-serif;
+background:#f3f5ff;
+color:#29264f;
+}
+header{
+background:white;
+padding:18px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 5px 20px #0000000a;
+}
+.logo{font-size:23px;font-weight:900;color:#6554d9}
+.back{color:#6554d9;text-decoration:none;font-weight:bold}
+.hero{
+width:90%;max-width:950px;margin:30px auto;
+padding:35px 20px;text-align:center;
+border-radius:25px;
+background:linear-gradient(135deg,#4778db,#8059d9);
+color:white;
+}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{line-height:2}
+.container{width:90%;max-width:850px;margin:30px auto}
+.panel{
+background:white;padding:22px;border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 6px 20px #5146a10b;
+}
+.panel h2{font-size:19px;color:#6554d9;margin-bottom:15px}
+input,textarea{
+width:100%;padding:13px;border:1px solid #ddd;
+border-radius:12px;font-family:inherit;font-size:14px;
+margin-bottom:12px;
+}
+textarea{min-height:90px;resize:vertical}
+button{
+width:100%;padding:13px;border:0;border-radius:12px;
+background:#655bd5;color:white;font-family:inherit;
+font-weight:800;font-size:15px;cursor:pointer;
+}
+button:hover{background:#5146bd}
+.messages{margin-top:20px}
+.message{
+background:#f5f4ff;padding:16px;border-radius:15px;
+margin-bottom:12px;line-height:2;
+overflow-wrap:anywhere;
+}
+.message strong{color:#6554d9}
+.message p{color:#444;white-space:pre-wrap}
+.private{border-right:4px solid #e6a23c}
+.small{font-size:12px;color:#999;margin-top:8px}
+.warning{
+font-size:13px;color:#986a20;background:#fff8e9;
+padding:12px;border-radius:12px;line-height:2;
+margin-bottom:15px;
+}
+.empty{text-align:center;color:#999;padding:15px;font-size:13px}
+footer{
+margin-top:50px;background:#29264f;color:#ddd7ff;
+text-align:center;padding:25px;line-height:2;
+}
+footer strong{color:white}
+@media(max-width:600px){
+.hero h1{font-size:22px}
+header{padding:16px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">رفیقینو 💜</div>
+<a class="back" href="hashtom.html">← بازگشت به هشتم</a>
+</header>
+
+<section class="hero">
+<h1>💬 گروه رفع اشکال هشتم</h1>
+<p>سؤالات درسی خودت را مطرح کن و به هم‌کلاسی‌هایت کمک کن.</p>
+</section>
+
+<main class="container">
+
+<section class="panel">
+<h2>📝 ارسال پیام عمومی</h2>
+
+<input id="studentName" type="text" maxlength="40" placeholder="نام یا نام مستعار">
+
+<textarea id="publicText" maxlength="1000" placeholder="سؤال یا پیام درسی خود را بنویسید..."></textarea>
+
+<button type="button" onclick="sendPublic()">ارسال پیام عمومی</button>
+
+<div id="publicMessages" class="messages">
+<div class="empty">هنوز پیامی ارسال نشده است.</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>🔒 پیام خصوصی آزمایشی به مدیر</h2>
+
+<div class="warning">
+این بخش فعلاً نمایشی است. پیام خصوصی واقعی و محرمانه نیست و هنوز به مدیر ارسال نمی‌شود. برای فعال شدن آن به سیستم ورود کاربران و پایگاه داده امن نیاز داریم.
+</div>
+
+<input id="privateName" type="text" maxlength="40" placeholder="نام یا نام مستعار">
+
+<textarea id="privateText" maxlength="1000" placeholder="پیام خود را بنویسید..."></textarea>
+
+<button type="button" onclick="sendPrivate()">ثبت پیام آزمایشی</button>
+
+<div id="privateMessages" class="messages">
+<div class="empty">هنوز پیامی ثبت نشده است.</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div>رفیقینو؛ یادگیری با طعم دوستی 💜</div>
+<strong>طراح: علی احمدی | ProDesign</strong>
+</footer>
+
+<script>
+function createMessage(containerId,name,text,isPrivate){
+const container=document.getElementById(containerId);
+const empty=container.querySelector('.empty');
+if(empty) empty.remove();
+
+const box=document.createElement('div');
+box.className=isPrivate?'message private':'message';
+
+const author=document.createElement('strong');
+author.textContent=isPrivate?'پیام آزمایشی
