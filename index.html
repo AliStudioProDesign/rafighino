@@ -3,176 +3,102 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>رفیقینو | همراه یادگیری تو</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Gulzar&display=swap" rel="stylesheet">
-
+<title>رفیقینو | دنیای یادگیری</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
- font-family:'Vazirmatn',sans-serif;
- background:#f5f3ff;
- color:#25234b;
- overflow-x:hidden;
-}
-header{
- padding:22px 7%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- background:#fff;
- box-shadow:0 5px 25px #29235b0b;
-}
+body{font-family:Vazirmatn,sans-serif;background:#f6f4ff;color:#29264f}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 5px 20px #0000000a}
 .logo{font-size:27px;font-weight:900;color:#6554d9}
-.logo span{display:block;font-size:10px;letter-spacing:5px;color:#9690c7}
-.hero{
- margin:35px auto;
- width:88%;
- padding:65px 25px;
- border-radius:32px;
- text-align:center;
- color:white;
- background:linear-gradient(135deg,#635bdf,#8b5bd9,#b56bda);
- box-shadow:0 18px 45px #7961db40;
- position:relative;
- overflow:hidden;
-}
-.hero:before,.hero:after{
- content:"✦";
- position:absolute;
- font-size:90px;
- color:#ffffff25;
-}
-.hero:before{top:5px;right:35px}
-.hero:after{bottom:0;left:40px}
-.hero h1{font-family:'Gulzar',serif;font-size:48px;margin-bottom:15px}
-.hero p{font-size:16px;line-height:2.2}
-.hero button{
- margin-top:25px;
- padding:13px 30px;
- border:0;
- border-radius:14px;
- background:white;
- color:#6954d6;
- font-family:inherit;
- font-weight:800;
- font-size:15px;
- cursor:pointer;
-}
-.section-title{text-align:center;margin:45px 0 25px}
-.section-title h2{font-size:27px;color:#39316e}
-.section-title p{color:#8984a8;margin-top:8px}
-.container{
- width:88%;
- max-width:1100px;
- margin:auto;
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:22px;
-}
-.card{
- background:white;
- padding:28px 20px;
- border-radius:25px;
- text-align:center;
- border:1px solid #ece9ff;
- box-shadow:0 8px 25px #5146a10b;
- transition:.3s;
-}
-.card:hover{transform:translateY(-7px);box-shadow:0 15px 35px #5146a120}
-.emoji{font-size:54px;margin-bottom:15px}
-.card h3{font-size:21px;margin-bottom:10px}
-.card p{font-size:13px;color:#85809f;line-height:2}
-.status{
- display:inline-block;
- padding:7px 15px;
- border-radius:30px;
- font-size:12px;
- margin:14px 0;
- font-weight:700;
-}
-.active{background:#e5f9ed;color:#15964f}
-.soon{background:#fff1dc;color:#c57c19}
-.card button{
- display:block;
- width:100%;
- padding:12px;
- border:0;
- border-radius:12px;
- font-family:inherit;
- font-size:14px;
- font-weight:800;
- cursor:pointer;
- background:#6d5bdd;
- color:white;
-}
-.card button:disabled{background:#e9e7f2;color:#aaa5bb;cursor:not-allowed}
-.grades{
- display:none;
- width:88%;
- max-width:1100px;
- margin:30px auto;
- padding:25px;
- background:white;
- border-radius:25px;
-}
-.grades h2{text-align:center;margin-bottom:22px}
-.grade-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.grade{
- text-decoration:none;
- color:#5548b5;
- background:#f1efff;
- padding:25px 10px;
- border-radius:18px;
- text-align:center;
- font-weight:800;
- transition:.2s;
-}
-.grade:hover{background:#ded9ff;transform:scale(1.03)}
-.grade span{display:block;font-size:32px;margin-bottom:8px}
-footer{
- margin-top:65px;
- padding:28px 15px;
- background:#29264f;
- color:#d9d4ff;
- text-align:center;
- font-size:13px;
- line-height:2.2;
-}
+.logo small{display:block;font-size:10px;letter-spacing:4px}
+.hero{margin:35px auto;width:88%;padding:65px 20px;text-align:center;border-radius:30px;background:linear-gradient(135deg,#6156d8,#a15ed4);color:white}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{line-height:2.2;font-size:15px}
+.hero button{margin-top:25px;padding:14px 28px;border:0;border-radius:13px;background:white;color:#6554d9;font-family:inherit;font-weight:900;font-size:15px;cursor:pointer}
+.title{text-align:center;margin:50px 0 25px}
+.title h2{font-size:27px}
+.title p{color:#8984a8;margin-top:10px}
+.container{width:88%;max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;padding:32px 20px;border-radius:25px;text-align:center;border:1px solid #ece9ff;box-shadow:0 8px 25px #5146a10b;transition:.3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 15px 30px #5146a120}
+.icon{font-size:58px;margin-bottom:15px}
+.card h3{font-size:23px;margin-bottom:10px}
+.card p{font-size:13px;color:#888;line-height:2;margin-bottom:22px}
+.card a{display:block;background:#6b5bda;color:white;text-decoration:none;padding:13px;border-radius:12px;font-weight:800}
+.card a:hover{background:#5141bd}
+.about{width:88%;max-width:1000px;margin:55px auto;background:white;padding:30px;border-radius:25px;text-align:center}
+.about h2{margin-bottom:15px}
+.about p{color:#85809f;line-height:2.3}
+footer{margin-top:65px;background:#29264f;color:#ddd7ff;text-align:center;padding:30px 15px;line-height:2.2}
 footer strong{color:white}
 @media(max-width:700px){
  .container{grid-template-columns:1fr}
- .hero{padding:48px 18px}
- .hero h1{font-size:36px}
- .grade-list{grid-template-columns:1fr}
- header{padding:18px 6%}
+ .hero{padding:45px 18px}
+ .hero h1{font-size:29px}
+ .title h2{font-size:22px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
- <div class="logo">رفیقینو <span>RAFIGHINO</span></div>
- <div>💜 همراه یادگیری تو</div>
+<div class="logo">رفیقینو <small>RAFIGHINO</small></div>
+<div>💜 همراه یادگیری تو</div>
 </header>
 
 <section class="hero">
- <h1>به دنیای رفیقینو خوش آمدی!</h1>
- <p>
- اینجا یادگیری تنها نیست؛<br>
- با کمک معلم‌ها و دوستانت، بهتر و راحت‌تر یاد بگیر.
- </p>
- <button onclick="document.getElementById('levels').scrollIntoView({behavior:'smooth'})">
- انتخاب مقطع تحصیلی
- </button>
+<h1>به رفیقینو خوش آمدی! 💜</h1>
+<p>
+اینجا یک دنیای دوستانه برای یادگیریه.<br>
+با هم درس می‌خونیم، سؤال می‌پرسیم و پیشرفت می‌کنیم.
+</p>
+<button onclick="document.getElementById('grades').scrollIntoView({behavior:'smooth'})">
+انتخاب پایه تحصیلی
+</button>
 </section>
 
-<div class="section-title" id="levels">
- <h2>مقطع تحصیلی خودت رو انتخاب کن</h2>
- <p>از کدوم مقطع می‌خوای یادگیری رو شروع کنی؟</p>
+<div class="title" id="grades">
+<h2>پایه تحصیلی خودت رو انتخاب کن 🌟</h2>
+<p>کلاس خودت رو انتخاب کن و وارد دنیای یادگیری شو.</p>
 </div>
 
 <section class="container">
 
- <div class="card">
-  <d
+<div class="card">
+<div class="icon">🌱</div>
+<h3>پایه هفتم</h3>
+<p>شروع یک مسیر تازه و هیجان‌انگیز برای یادگیری.</p>
+<a href="grade7.html">ورود به پایه هفتم ←</a>
+</div>
+
+<div class="card">
+<div class="icon">🚀</div>
+<h3>پایه هشتم</h3>
+<p>با قدرت بیشتر یاد بگیر و مهارت‌هات رو تقویت کن.</p>
+<a href="grade8.html">ورود به پایه هشتم ←</a>
+</div>
+
+<div class="card">
+<div class="icon">🏆</div>
+<h3>پایه نهم</h3>
+<p>برای موفقیت و آینده روشن قدم بردار.</p>
+<a href="grade9.html">ورود به پایه نهم ←</a>
+</div>
+
+</section>
+
+<section class="about">
+<h2>چرا رفیقینو؟ 💜</h2>
+<p>
+رفیقینو جاییه که دانش‌آموز و معلم کنار هم یاد می‌گیرن.<br>
+هدف ما ساختن یک محیط صمیمی برای آموزش، پرسش و پیشرفته.
+</p>
+</section>
+
+<footer>
+<div>رفیقینو؛ یادگیری با طعم دوستی 💜</div>
+<strong>طراح: علی احمدی | ProDesign</strong>
+</footer>
+
+</body>
+</html>
