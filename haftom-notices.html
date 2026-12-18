@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اطلاع‌رسانی هفتم | رفیقینو</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ font-family:Tahoma,sans-serif;
+ background:linear-gradient(135deg,#100d2b,#211653,#102b53);
+ color:white;
+ min-height:100vh;
+}
+.container{max-width:800px;margin:auto}
+header{text-align:center;padding:35px 10px}
+h1{color:#dfceff}
+.card{
+ background:#ffffff15;
+ border:1px solid #ffffff30;
+ border-radius:20px;
+ padding:22px;
+ margin:18px 0;
+}
+.notice{
+ background:#ffffff16;
+ padding:18px;
+ border-radius:14px;
+ margin:12px 0;
+ line-height:2;
+}
+button,.back{
+ display:inline-block;
+ background:#9270ed;
+ color:white;
+ border:0;
+ border-radius:12px;
+ padding:12px 18px;
+ font-size:15px;
+ text-decoration:none;
+ font-family:inherit;
+ cursor:pointer;
+}
+input,textarea{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:10px;
+ margin:8px 0;
+ font-family:inherit;
+}
+textarea{min-height:100px;resize:vertical}
+footer{text-align:center;color:#c9bee8;margin-top:35px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a class="back" href="haftom.html">← بازگشت به پایه هفتم</a>
+
+<header>
+<h1>📢 اطلاع‌رسانی پایه هفتم</h1>
+<p>اخبار و اطلاعیه‌های مهم رفیقینو</p>
+</header>
+
+<div class="card">
+<h2>📌 اطلاعیه‌های کلاس</h2>
+<div id="notices">
+<div class="notice">
+<strong>رفیقینو</strong>
+<p>به گروه اطلاع‌رسانی پایه هفتم خوش آمدید 💜</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>✍️ ثبت اطلاعیه آزمایشی</h2>
+<p>این قسمت فعلاً برای آزمایش در همین مرورگر است.</p>
+<input id="title" placeholder="عنوان اطلاعیه">
+<textarea id="content" placeholder="متن اطلاعیه را بنویس..."></textarea>
+<button onclick="addNotice()">انتشار آزمایشی</button>
+</div>
+
+<footer>
+طراح: علی احمدی | ProDesign
+</footer>
+</div>
+
+<script>
+function addNotice(){
+ const title=document.getElementById('title').value.trim();
+ const content=document.getElementById('content').value.trim();
+
+ if(!title || !content){
+  alert('لطفاً عنوان و متن اطلاعیه را وارد کن.');
+  return;
+ }
+
+ const notice=document.createElement('div');
+ notice.className='notice';
+
+ const heading=document.createElement('strong');
+ heading.textContent=title;
+
+ const paragraph=document.createElement('p');
+ paragraph.textContent=content;
+
+ notice.appendChild(heading);
+ notice.appendChild(paragraph);
+
+ document.getElementById('notices').prepend(notice);
+
+ document.getElementById('title').value='';
+ document.getElementById('content').value='';
+}
+</script>
+</body>
+</html>
