@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفیقینو | یادگیری با دوستی</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Gulzar&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --dark:#171b3d;
+ --purple:#8057d8;
+ --blue:#4778e8;
+ --pink:#e68acb;
+ --light:#f6f5ff;
+ --text:#303653;
+}
+
+body{
+ font-family:'Vazirmatn',sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.9;
+ overflow-x:hidden;
+}
+
+.hand{
+ font-family:'Gulzar',serif;
+ line-height:2.1;
+}
+
+header{
+ height:85px;
+ padding:0 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:#fff;
+ box-shadow:0 5px 25px #20204a0a;
+}
+
+.logo{
+ font-size:27px;
+ font-weight:900;
+ color:var(--dark);
+}
+
+.logo span{color:var(--purple)}
+
+.logo small{
+ display:block;
+ font-size:10px;
+ letter-spacing:3px;
+ text-align:center;
+ color:#9992b5;
+ margin-top:-8px;
+}
+
+.header-btn{
+ background:#f0ebff;
+ color:var(--purple);
+ padding:9px 22px;
+ border-radius:14px;
+ font-weight:700;
+ font-size:13px;
+ text-decoration:none;
+}
+
+.hero{
+ width:88%;
+ max-width:1250px;
+ min-height:440px;
+ margin:35px auto;
+ border-radius:35px;
+ background:linear-gradient(125deg,#191d48,#493d9b,#8057d8);
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ padding:65px 8%;
+ color:white;
+}
+
+.hero:before{
+ content:"✦";
+ position:absolute;
+ left:10%;
+ top:15px;
+ font-size:110px;
+ color:#ffffff18;
+}
+
+.hero:after{
+ content:"✧";
+ position:absolute;
+ left:35%;
+ bottom:-75px;
+ font-size:230px;
+ color:#ffffff12;
+}
+
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:700px;
+}
+
+.hero-label{
+ display:inline-block;
+ padding:6px 17px;
+ border:1px solid #ffffff50;
+ background:#ffffff18;
+ border-radius:30px;
+ font-size:13px;
+ margin-bottom:22px;
+}
+
+.hero h1{
+ font-size:clamp(34px,5vw,55px);
+ line-height:1.7;
+ margin-bottom:17px;
+}
+
+.hero h1 span{color:#ffd58b}
+
+.hero p{
+ color:#e7e5ff;
+ font-size:15px;
+ max-width:570px;
+}
+
+.hero-buttons{
+ display:flex;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:28px;
+}
+
+.main-btn{
+ text-decoration:none;
+ background:#fff;
+ color:#493d9b;
+ padding:12px 25px;
+ border-radius:15px;
+ font-size:14px;
+ font-weight:800;
+}
+
+.second-btn{
+ text-decoration:none;
+ color:white;
+ border:1px solid #ffffff70;
+ padding:11px 24px;
+ border-radius:15px;
+ font-size:14px;
+}
+
+.floating{
+ position:absolute;
+ left:9%;
+ top:32%;
+ width:170px;
+ height:170px;
+ border-radius:35px;
+ background:#ffffff15;
+ border:1px solid #ffffff35;
+ transform:rotate(-12deg);
+ display:grid;
+ place-items:center;
+ font-size:90px;
+}
+
+.section{
+ width:88%;
+ max-width:1200px;
+ margin:75px auto;
+}
+
+.section-heading{
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.section-heading h2{
+ font-size:30px;
+ color:var(--dark);
+}
+
+.section-heading p{
+ color:#8589a2;
+ font-size:14px;
+ margin-top:8px;
+}
+
+.grades{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:23px;
+}
+
+.grade{
+ background:white;
+ border:1px solid #eae8f5;
+ border-radius:27px;
+ padding:30px 22px;
+ text-align:center;
+ text-decoration:none;
+ color:var(--text);
+ transition:.3s;
+ box-shadow:0 10px 30px #27205b08;
+}
+
+.grade:hover{
+ transform:translateY(-9px);
+ box-shadow:0 18px 35px #493d9b18;
+}
+
+.grade-icon{
+ width:82px;
+ height:82px;
+ margin:0 auto 17px;
+ display:grid;
+ place-items:center;
+ border-radius:26px;
+ background:#eeeaff;
+ font-size:38px;
+}
+
+.grade:nth-child(2) .grade-icon{background:#e8f1ff}
+.grade:nth-child(3) .grade-icon{background:#fff0e8}
+
+.grade h3{
+ color:var(--dark);
+ font-size:23px;
+}
+
+.grade p{
+ color:#8a8ca2;
+ font-size:13px;
+ margin:8px 0 20px;
+}
+
+.grade-btn{
+ display:inline-block;
+ background:#f0edff;
+ color:#7651c7;
+ padding:8px 20px;
+ border-radius:12px;
+ font-size:13px;
+ font-weight:800;
+}
+
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
