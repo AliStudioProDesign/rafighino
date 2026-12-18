@@ -4,115 +4,196 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رفیقینو | پایه هفتم</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
  font-family:Vazirmatn,sans-serif;
- background:#f3f0ff;
+ background:#f5f2ff;
  color:#292344;
 }
 header{
- background:linear-gradient(135deg,#7654e8,#4835a5);
+ background:linear-gradient(135deg,#7955e8,#4934a5);
  color:white;
  padding:25px 18px;
  text-align:center;
- border-radius:0 0 25px 25px;
+ border-radius:0 0 28px 28px;
 }
-header h1{margin:0;font-size:27px}
-header p{margin:6px 0 0;font-size:13px}
-.container{max-width:650px;margin:25px auto;padding:15px}
+header h1{margin:0;font-size:29px;font-weight:800}
+header p{margin:5px 0 0;font-size:13px;opacity:.9}
+.container{max-width:850px;margin:25px auto;padding:15px}
 .back{
  display:inline-block;
- color:#6548d4;
+ color:#6948d5;
  text-decoration:none;
- font-weight:bold;
+ font-weight:700;
  margin-bottom:18px;
 }
-.group{
+.welcome{
  background:white;
  border-radius:20px;
- padding:20px;
- box-shadow:0 5px 22px #30208012;
+ padding:18px;
+ margin-bottom:20px;
+ box-shadow:0 5px 20px #4934a510;
 }
-.group-title{
+.welcome h2{margin:0 0 6px;font-size:20px}
+.welcome p{margin:0;color:#888;font-size:13px;line-height:2}
+.groups{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:14px;
+}
+.group-card{
+ background:white;
+ border:1px solid #eee8ff;
+ border-radius:20px;
+ padding:20px;
+ cursor:pointer;
+ transition:.2s;
+ box-shadow:0 5px 20px #4934a508;
+}
+.group-card:hover{transform:translateY(-3px);border-color:#b9a5ff}
+.group-icon{
+ width:52px;height:52px;
+ display:grid;place-items:center;
+ background:#f0ebff;
+ border-radius:16px;
+ font-size:26px;
+ margin-bottom:12px;
+}
+.group-card h3{margin:0 0 7px;font-size:17px}
+.group-card p{margin:0;color:#888;font-size:12px;line-height:1.9}
+.tag{
+ display:inline-block;
+ margin-top:13px;
+ background:#f0ebff;
+ color:#6745cf;
+ border-radius:20px;
+ padding:5px 11px;
+ font-size:11px;
+}
+.chat{
+ display:none;
+ background:white;
+ border-radius:22px;
+ overflow:hidden;
+ box-shadow:0 5px 25px #4934a510;
+}
+.chat-header{
+ padding:16px;
+ background:linear-gradient(135deg,#7654e8,#513ab5);
+ color:white;
  display:flex;
  align-items:center;
  gap:12px;
 }
-.icon{
- width:50px;height:50px;
- border-radius:15px;
- display:grid;
- place-items:center;
- background:#eee9ff;
- font-size:25px;
+.chat-header h2{font-size:16px;margin:0}
+.chat-header small{opacity:.85}
+.chat-header button{
+ margin-right:auto;
+ border:0;
+ border-radius:10px;
+ padding:9px 13px;
+ background:#ffffff25;
+ color:white;
+ font-family:inherit;
+ cursor:pointer;
 }
-.group-title h2{margin:0;font-size:18px}
-.group-title p{margin:4px 0;color:#888;font-size:12px}
-.notice{
- background:#f4f0ff;
- border-radius:15px;
- padding:15px;
- margin-top:20px;
- text-align:center;
- color:#6550b2;
- font-size:14px;
+.chat-content{padding:16px}
+.info{
+ background:#f3efff;
+ color:#6046b7;
+ padding:12px;
+ border-radius:13px;
+ font-size:12px;
+ line-height:2;
+ margin-bottom:15px;
+}
+.messages{
+ min-height:180px;
+ max-height:430px;
+ overflow-y:auto;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ padding:5px 0 15px;
 }
 .message{
- background:#fff;
- border-radius:15px;
- padding:16px;
- margin-top:15px;
+ background:#f7f5ff;
  border:1px solid #eee9ff;
+ padding:12px 14px;
+ border-radius:15px 15px 4px 15px;
+ max-width:95%;
 }
-.message strong{color:#6948d5}
-.message p{line-height:2;font-size:14px}
-.message small{color:#999}
-footer{
+.message .sender{font-size:12px;font-weight:800;color:#6746cf}
+.message p{font-size:14px;line-height:1.9;margin:6px 0}
+.message small{font-size:10px;color:#999}
+.message-actions{margin-top:8px}
+.message-actions button{
+ border:0;
+ border-radius:9px;
+ padding:6px 10px;
+ background:#e9e1ff;
+ color:#6546c4;
+ font-family:inherit;
+ font-size:11px;
+ cursor:pointer;
+}
+.composer{
+ display:flex;
+ gap:8px;
+ border-top:1px solid #eee;
+ padding-top:14px;
+}
+.composer input{
+ flex:1;
+ min-width:0;
+ border:1px solid #e5def8;
+ border-radius:13px;
+ padding:12px;
+ font-family:inherit;
+ outline:none;
+}
+.composer button,.primary{
+ border:0;
+ border-radius:13px;
+ background:#7050dc;
+ color:white;
+ padding:11px 17px;
+ font-family:inherit;
+ font-weight:700;
+ cursor:pointer;
+}
+.private-panel{
+ display:none;
+ background:#faf8ff;
+ border:1px solid #e6ddff;
+ border-radius:16px;
+ padding:14px;
+ margin-top:15px;
+}
+.private-panel h3{margin:0 0 10px;font-size:15px}
+.private-messages{
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+ max-height:220px;
+ overflow:auto;
+}
+.private-message{
+ background:white;
+ border-radius:12px;
+ padding:10px;
+ font-size:13px;
+ line-height:1.8;
+ border:1px solid #eee8ff;
+}
+.private-message small{display:block;color:#999;font-size:10px}
+.private-panel .composer{margin-top:12px}
+.locked{
  text-align:center;
- padding:25px;
- color:#888;
- font-size:12px;
+ padding:35px 15px;
 }
-</style>
-</head>
-<body>
-
-<header>
-<h1>رفیقینو 💜</h1>
-<p>دنیای یادگیری و دوستی</p>
-</header>
-
-<div class="container">
-
-<a class="back" href="index.html">← بازگشت به صفحه اصلی</a>
-
-<section class="group">
-<div class="group-title">
-<div class="icon">📢</div>
-<div>
-<h2>اطلاع‌رسانی پایه هفتم</h2>
-<p>اطلاعیه‌های رسمی کلاس هفتم</p>
-</div>
-</div>
-
-<div class="notice">
-📌 این گروه مخصوص اطلاعیه‌های معلم و مدیران است.
-</div>
-
-<div class="message">
-<strong>رفیقینو</strong>
-<p>به بخش اطلاع‌رسانی پایه هفتم خوش آمدید. 💜</p>
-<small>پیام خوش‌آمدگویی</small>
-</div>
-</section>
-</div>
-
-<footer>
-طراح: علی احمدی | ProDesign
-</footer>
-
-</body>
-</html>
+.loc
