@@ -1,44 +1,108 @@
-<script>
-function showPanel(id) {
-  hidePanels();
-  var panel = document.getElementById(id);
-  if (panel) {
-    panel.classList.add('active');
-    panel.scrollIntoView({behavior: 'smooth'});
-  }
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پایه هفتم | رفیقینو</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ font-family:Tahoma,sans-serif;
+ background:linear-gradient(135deg,#100d2b,#211653,#102b53);
+ color:white;
+ min-height:100vh;
 }
-
-function hidePanels() {
-  document.querySelectorAll('.panel').forEach(function(panel) {
-    panel.classList.remove('active');
-  });
+.container{max-width:900px;margin:auto}
+header{text-align:center;padding:35px 10px}
+h1{color:#dfceff;font-size:30px}
+header p{color:#d2ccef}
+.back{
+ display:inline-block;
+ background:#ffffff20;
+ color:white;
+ padding:11px 18px;
+ border-radius:12px;
+ text-decoration:none;
 }
-
-function addMessage(boxId, inputId, label) {
-  var input = document.getElementById(inputId);
-  var value = input.value.trim();
-
-  if (!value) return;
-
-  var box = document.getElementById(boxId);
-  var message = document.createElement('div');
-
-  message.className = 'message';
-  message.textContent = label + value;
-
-  box.appendChild(message);
-  input.value = '';
-  box.scrollTop = box.scrollHeight;
+.groups{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:18px;
 }
-
-function sendMessage() {
-  addMessage('chat', 'messageInput', 'دانش‌آموز: ');
+.group{
+ background:#ffffff15;
+ border:1px solid #ffffff30;
+ border-radius:20px;
+ padding:24px;
+ box-shadow:0 10px 30px #0003;
 }
-
-function sendPrivate() {
-  addMessage('privateChat', 'privateInput', 'پیام خصوصی آزمایشی: ');
+.group h2{font-size:20px}
+.group p{color:#d2ccef;line-height:1.9}
+button{
+ background:#9270ed;
+ color:white;
+ border:0;
+ padding:13px 20px;
+ border-radius:12px;
+ font-size:15px;
+ font-family:inherit;
+ cursor:pointer;
 }
-</script>
+button:hover{background:#7956d5}
+footer{
+ text-align:center;
+ margin-top:45px;
+ color:#c9bee8;
+ font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<a class="back" href="index.html">← بازگشت به صفحه اصلی</a>
+
+<header>
+<h1>رفیقینو | پایه هفتم 💜</h1>
+<p>اینجا کنار هم یاد می‌گیریم و پیشرفت می‌کنیم.</p>
+</header>
+
+<div class="groups">
+
+<div class="group">
+<h2>📢 اطلاع‌رسانی هفتم</h2>
+<p>خبرها، اطلاعیه‌ها و برنامه‌های مهم کلاس هفتم.</p>
+<a href="haftom-notices.html">
+<button>ورود به گروه</button>
+</a>
+</div>
+
+<div class="group">
+<h2>💬 رفع اشکال هفتم</h2>
+<p>سؤالات درسی خودت را مطرح کن و با دوستانت یاد بگیر.</p>
+<a href="haftom-questions.html">
+<button>ورود به گروه</button>
+</a>
+</div>
+
+<div class="group">
+<h2>🔐 مدیران و ادمین‌ها</h2>
+<p>فضای اختصاصی مدیریت پایه هفتم.</p>
+<a href="haftom-admins.html">
+<button>ورود به بخش مدیریت</button>
+</a>
+</div>
+
+</div>
+
+<footer>
+طراح: علی احمدی | ProDesign
+</footer>
+
+</div>
 
 </body>
 </html>
