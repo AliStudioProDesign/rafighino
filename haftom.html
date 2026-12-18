@@ -1,149 +1,44 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>پایه هفتم | رفیقینو</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 20px;
-      background: #171333;
-      color: white;
-      font-family: Tahoma, sans-serif;
-    }
-    .container { max-width: 850px; margin: auto; }
-    header { text-align: center; padding: 30px 10px; }
-    h1 { color: #d8c5ff; }
-    .groups {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-      gap: 15px;
-    }
-    .group, .panel {
-      background: #29214e;
-      border: 1px solid #62518c;
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 15px;
-    }
-    button, .back {
-      display: inline-block;
-      background: #8062dc;
-      color: white;
-      border: 0;
-      border-radius: 10px;
-      padding: 12px 18px;
-      font-size: 15px;
-      cursor: pointer;
-      text-decoration: none;
-      font-family: inherit;
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .messages {
-      height: 220px;
-      overflow-y: auto;
-      background: #171333;
-      padding: 12px;
-      border-radius: 12px;
-      margin: 15px 0;
-    }
-    .message {
-      background: #44366e;
-      padding: 10px;
-      border-radius: 10px;
-      margin: 8px 0;
-      overflow-wrap: anywhere;
-    }
-    input {
-      width: 100%;
-      padding: 13px;
-      border-radius: 10px;
-      border: 0;
-      margin: 8px 0;
-      font-family: inherit;
-    }
-    footer {
-      text-align: center;
-      margin-top: 35px;
-      color: #c9bee8;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <a class="back" href="index.html">بازگشت به صفحه اصلی</a>
+<script>
+function showPanel(id) {
+  hidePanels();
+  var panel = document.getElementById(id);
+  if (panel) {
+    panel.classList.add('active');
+    panel.scrollIntoView({behavior: 'smooth'});
+  }
+}
 
-    <header>
-      <h1>رفیقینو | پایه هفتم</h1>
-      <p>با هم یاد می‌گیریم، با هم پیشرفت می‌کنیم 💜</p>
-    </header>
+function hidePanels() {
+  document.querySelectorAll('.panel').forEach(function(panel) {
+    panel.classList.remove('active');
+  });
+}
 
-    <div class="groups">
-      <div class="group">
-        <h2>📢 اطلاع‌رسانی هفتم</h2>
-        <p>خبرها و اطلاعیه‌های مهم کلاس</p>
-        <button onclick="showPanel('notices')">ورود به گروه</button>
-      </div>
+function addMessage(boxId, inputId, label) {
+  var input = document.getElementById(inputId);
+  var value = input.value.trim();
 
-      <div class="group">
-        <h2>💬 رفع اشکال هفتم</h2>
-        <p>سؤالات درسی خود را مطرح کن.</p>
-        <button onclick="showPanel('questions')">ورود به گروه</button>
-      </div>
+  if (!value) return;
 
-      <div class="group">
-        <h2>🔐 مدیران و ادمین‌ها</h2>
-        <p>فضای اختصاصی مدیریت پایه هفتم</p>
-        <button onclick="showPanel('admins')">ورود به بخش مدیریت</button>
-      </div>
-    </div>
+  var box = document.getElementById(boxId);
+  var message = document.createElement('div');
 
-    <section class="panel" id="notices">
-      <h2>📢 اطلاع‌رسانی هفتم</h2>
-      <div class="message">به گروه اطلاع‌رسانی پایه هفتم خوش آمدید.</div>
-      <button onclick="hidePanels()">بستن</button>
-    </section>
+  message.className = 'message';
+  message.textContent = label + value;
 
-    <section class="panel" id="questions">
-      <h2>💬 رفع اشکال هفتم</h2>
-      <div class="messages" id="chat"></div>
-      <input id="messageInput" placeholder="پیام خود را بنویس...">
-      <button onclick="sendMessage()">ارسال پیام</button>
+  box.appendChild(message);
+  input.value = '';
+  box.scrollTop = box.scrollHeight;
+}
 
-      <h3>✉️ گفت‌وگوی آزمایشی خصوصی با ادمین</h3>
-      <div class="messages" id="privateChat"></div>
-      <input id="privateInput" placeholder="پیام خصوصی...">
-      <button onclick="sendPrivate()">ارسال خصوصی</button>
-      <button onclick="hidePanels()">بستن گروه</button>
-    </section>
+function sendMessage() {
+  addMessage('chat', 'messageInput', 'دانش‌آموز: ');
+}
 
-    <section class="panel" id="admins">
-      <h2>🔐 مدیریت پایه هفتم</h2>
-      <p>این بخش فعلاً نمایشی است. دسترسی امن استاد خارستانی و ادمین‌ها باید بعداً با سامانه ورود و پایگاه داده ساخته شود.</p>
-      <button onclick="hidePanels()">بستن</button>
-    </section>
+function sendPrivate() {
+  addMessage('privateChat', 'privateInput', 'پیام خصوصی آزمایشی: ');
+}
+</script>
 
-    <footer>
-      طراح: علی احمدی | ProDesign
-    </footer>
-  </div>
-
-  <script>
-    function showPanel(id) {
-      hidePanels();
-      document.getElementById(id).classList.add('active');
-      document.getElementById(id).scrollIntoView({behavior:'smooth'});
-    }
-
-    function hidePanels() {
-      document.querySelectorAll('.panel').forEach(function(panel) {
-        panel.classList.remove('active');
-      });
-    }
-
-    function addMessage(boxId, inputId, label) {
-      var input = document.getElementById(inputId);
-      var val
+</body>
+</html>
