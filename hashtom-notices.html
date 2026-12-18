@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اطلاع‌رسانی هشتم | رفیقینو</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,sans-serif;background:#f3f5ff;color:#29264f}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 5px 20px #0000000a}
+.logo{font-size:23px;font-weight:900;color:#6554d9}
+.back{color:#6554d9;text-decoration:none;font-weight:bold}
+.hero{width:90%;max-width:950px;margin:30px auto;padding:35px 20px;text-align:center;border-radius:25px;background:linear-gradient(135deg,#4778db,#8059d9);color:white}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{line-height:2}
+.container{width:90%;max-width:850px;margin:30px auto}
+.notice{background:white;padding:23px;border-radius:20px;margin-bottom:18px;box-shadow:0 6px 20px #5146a10b}
+.notice h2{font-size:18px;color:#6554d9;margin-bottom:10px}
+.notice p{line-height:2;color:#555}
+.date{font-size:12px;color:#999;margin-top:12px}
+.admin{background:white;padding:23px;border-radius:20px;margin-top:25px}
+.admin h2{color:#6554d9;margin-bottom:15px;font-size:19px}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-family:inherit;font-size:14px;margin-bottom:12px}
+textarea{min-height:110px;resize:vertical}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#655bd5;color:white;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+footer{margin-top:50px;background:#29264f;color:#ddd7ff;text-align:center;padding:25px;line-height:2}
+footer strong{color:white}
+@media(max-width:600px){.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">رفیقینو 💜</div>
+<a class="back" href="hashtom.html">← بازگشت به هشتم</a>
+</header>
+
+<section class="hero">
+<h1>📢 اطلاع‌رسانی پایه هشتم</h1>
+<p>خبرها و اطلاعیه‌های مهم کلاس هشتم را اینجا دنبال کن.</p>
+</section>
+
+<main class="container">
+
+<div id="notices">
+<article class="notice">
+<h2>🎉 به بخش اطلاع‌رسانی هشتم خوش آمدید!</h2>
+<p>دانش‌آموزان عزیز، اطلاعیه‌های مهم کلاس را از این قسمت دنبال کنید.</p>
+<div class="date">اطلاعیه خوش‌آمدگویی</div>
+</article>
+</div>
+
+<section class="admin">
+<h2>✍️ انتشار اطلاعیه آزمایشی</h2>
+<p style="color:#888;font-size:13px;margin-bottom:15px;line-height:2">
+این قسمت فعلاً برای آزمایش ظاهری است و انتشار واقعی اطلاعیه فقط پس از راه‌اندازی سیستم ورود و دسترسی مدیران امکان‌پذیر خواهد بود.
+</p>
+<input id="title" type="text" placeholder="عنوان اطلاعیه">
+<textarea id="message" placeholder="متن اطلاعیه را بنویسید..."></textarea>
+<button onclick="addNotice()">ثبت اطلاعیه آزمایشی</button>
+</section>
+
+</main>
+
+<footer>
+<div>رفیقینو؛ یادگیری با طعم دوستی 💜</div>
+<strong>طراح: علی احمدی | ProDesign</strong>
+</footer>
+
+<script>
+function addNotice(){
+const title=document.getElementById('title').value.trim();
+const message=document.getElementById('message').value.trim();
+
+if(!title || !message){
+alert('لطفاً عنوان و متن اطلاعیه را وارد کنید.');
+return;
+}
+
+const article=document.createElement('article');
+article.className='notice';
+
+const heading=document.createElement('h2');
+heading.textContent=title;
+
+const paragraph=document.createElement('p');
+paragraph.textContent=message;
+
+const date=document.createElement('div');
+date.className='date';
+date.textContent='اطلاعیه آزمایشی';
+
+article.append(heading,paragraph,date);
+document.getElementById('notices').prepend(article);
+
+document.getElementById('title').value='';
+document.getElementById('message').value='';
+alert('اطلاعیه آزمایشی در همین صفحه نمایش داده شد.');
+}
+</script>
+
+</body>
+</html>
