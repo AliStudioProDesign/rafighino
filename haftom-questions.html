@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رفع اشکال هفتم | رفیقینو</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ font-family:Tahoma,sans-serif;
+ background:linear-gradient(135deg,#100d2b,#211653,#102b53);
+ color:white;min-height:100vh;
+}
+.container{max-width:850px;margin:auto}
+header{text-align:center;padding:30px 10px}
+h1{color:#dfceff}
+.card{
+ background:#ffffff15;
+ border:1px solid #ffffff30;
+ border-radius:20px;
+ padding:20px;margin:18px 0;
+}
+.back,button{
+ display:inline-block;
+ background:#9270ed;color:white;
+ border:0;border-radius:12px;
+ padding:12px 18px;
+ font-size:15px;text-decoration:none;
+ font-family:inherit;cursor:pointer;
+}
+.messages{
+ height:300px;overflow-y:auto;
+ background:#100d2b99;
+ border-radius:14px;padding:12px;
+ margin:15px 0;
+}
+.message{
+ background:#ffffff20;
+ padding:12px;border-radius:12px;
+ margin:9px 0;overflow-wrap:anywhere;
+}
+input,textarea{
+ width:100%;padding:13px;
+ border:0;border-radius:10px;
+ margin:8px 0;font-family:inherit;
+}
+textarea{min-height:80px}
+.private{border-top:1px solid #ffffff30;margin-top:25px;padding-top:20px}
+footer{text-align:center;color:#c9bee8;margin-top:35px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a class="back" href="haftom.html">← بازگشت به پایه هفتم</a>
+
+<header>
+<h1>💬 رفع اشکال پایه هفتم</h1>
+<p>سؤالت را بپرس تا با هم یاد بگیریم.</p>
+</header>
+
+<div class="card">
+<h2>گفت‌وگوی عمومی دانش‌آموزان</h2>
+<p>پیام‌های آزمایشی در همین مرورگر نمایش داده می‌شوند.</p>
+
+<div class="messages" id="publicMessages"></div>
+
+<input id="studentName" placeholder="نام نمایشی شما">
+<textarea id="publicInput" placeholder="سؤال یا پیام خود را بنویس..."></textarea>
+<button onclick="sendPublic()">ارسال پیام</button>
+</div>
+
+<div class="card private">
+<h2>✉️ گفت‌وگوی خصوصی با ادمین</h2>
+<p>این قسمت فعلاً نمایشی است و امنیت یا ارسال خصوصی واقعی ندارد.</p>
+
+<div class="messages" id="privateMessages"></div>
+
+<textarea id="privateInput" placeholder="پیام خصوصی خود را بنویس..."></textarea>
+<button onclick="sendPrivate()">ارسال پیام خصوصی آزمایشی</button>
+</div>
+
+<footer>
+طراح: علی احمدی | ProDesign
+</footer>
+</div>
+
+<script>
+function addMessage(boxId,name,text){
+ const box=document.getElementById(boxId);
+ const message=document.createElement('div');
+ message.className='message';
+
+ const sender=document.createElement('strong');
+ sender.textContent=name;
+
+ const content=document.createElement('p');
+ content.textContent=text;
+
+ message.appendChild(sender);
+ message.appendChild(content);
+ box.appendChild(message);
+ box.scrollTop=box.scrollHeight;
+}
+
+function sendPublic(){
+ const name=document.getElementById('studentName').value.trim();
+ const text=document.getElementById('publicInput').value.trim();
+
+ if(!name || !text){
+  alert('نام و متن پیام را وارد کن.');
+  return;
+ }
+
+ addMessage('publicMessages',name,text);
+ document.getElementById('publicInput').value='';
+}
+
+function sendPrivate(){
+ const text=document.getElementById('privateInput').value.trim();
+
+ if(!text){
+  alert('متن پیام را وارد کن.');
+  return;
+ }
+
+ addMessage('privateMessages','پیام خصوصی آزمایشی',text);
+ document.getElementById('privateInput').value='';
+}
+</script>
+</body>
+</html>
