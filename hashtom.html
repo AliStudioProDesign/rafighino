@@ -21,7 +21,8 @@ header{background:white;padding:20px 7%;display:flex;justify-content:space-betwe
 .icon{font-size:48px;margin-bottom:15px}
 .card h2{font-size:19px;margin-bottom:10px}
 .card p{font-size:13px;color:#888;line-height:2;margin-bottom:18px}
-.card button{width:100%;padding:12px;border:0;border-radius:12px;background:#655bd5;color:white;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.card a{display:block;width:100%;padding:12px;border:0;border-radius:12px;background:#655bd5;color:white;text-decoration:none;font-weight:800;font-size:14px}
+.card a:hover{background:#5146bd}
 .info{width:90%;max-width:1000px;margin:25px auto;background:white;padding:24px;border-radius:20px;line-height:2.2}
 .info h3{margin-bottom:8px;color:#6554d9}
 footer{margin-top:60px;background:#29264f;color:#ddd7ff;text-align:center;padding:25px;line-height:2}
@@ -30,6 +31,7 @@ footer strong{color:white}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">رفیقینو <small>RAFIGHINO</small></div>
 <a class="back" href="index.html">← صفحه اصلی</a>
@@ -41,26 +43,28 @@ footer strong{color:white}
 </section>
 
 <section class="container">
+
 <div class="card">
 <div class="icon">📢</div>
 <h2>اطلاع‌رسانی هشتم</h2>
 <p>اطلاعیه‌ها و خبرهای مهم کلاس هشتم.</p>
-<button onclick="showMessage('اطلاع‌رسانی هشتم')">ورود به بخش</button>
+<a href="hashtom-notices.html">ورود به بخش</a>
 </div>
 
 <div class="card">
 <div class="icon">💬</div>
 <h2>گروه رفع اشکال هشتم</h2>
 <p>پرسش و پاسخ و کمک درسی بین دانش‌آموزان.</p>
-<button onclick="showMessage('گروه رفع اشکال هشتم')">ورود به بخش</button>
+<a href="hashtom-questions.html">ورود به بخش</a>
 </div>
 
 <div class="card">
 <div class="icon">🛡️</div>
 <h2>گروه ادمین و مدیرها</h2>
 <p>بخش مدیریتی مخصوص مدیران مجاز پایه هشتم.</p>
-<button onclick="showMessage('گروه ادمین و مدیرهای هشتم')">ورود به بخش</button>
+<a href="hashtom-admins.html">ورود به بخش</a>
 </div>
+
 </section>
 
 <section class="info">
@@ -76,10 +80,5 @@ footer strong{color:white}
 <strong>طراح: علی احمدی | ProDesign</strong>
 </footer>
 
-<script>
-function showMessage(name){
- alert('بخش «'+name+'» هنوز فعال نشده است. پس از ساخت گروه‌ها فعال خواهد شد.');
-}
-</script>
 </body>
 </html>
