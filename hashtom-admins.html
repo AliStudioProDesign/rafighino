@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدیریت هشتم | رفیقینو</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,sans-serif;background:#f3f5ff;color:#29264f}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 5px 20px #0000000a}
+.logo{font-size:23px;font-weight:900;color:#6554d9}
+.back{color:#6554d9;text-decoration:none;font-weight:bold}
+.hero{width:90%;max-width:950px;margin:30px auto;padding:35px 20px;text-align:center;border-radius:25px;background:linear-gradient(135deg,#4778db,#8059d9);color:white}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{line-height:2}
+.container{width:90%;max-width:750px;margin:30px auto}
+.panel{background:white;padding:25px;border-radius:20px;box-shadow:0 6px 20px #5146a10b}
+.panel h2{font-size:20px;color:#6554d9;margin-bottom:15px}
+.description{font-size:13px;color:#777;line-height:2;margin-bottom:18px}
+.warning{background:#fff8e9;color:#986a20;padding:14px;border-radius:12px;font-size:13px;line-height:2;margin-bottom:18px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-family:inherit;font-size:14px;margin-bottom:12px}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#655bd5;color:white;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.status{margin-top:15px;padding:13px;background:#f5f4ff;border-radius:12px;font-size:13px;line-height:2;color:#555}
+footer{margin-top:50px;background:#29264f;color:#ddd7ff;text-align:center;padding:25px;line-height:2}
+footer strong{color:white}
+@media(max-width:600px){.hero h1{font-size:22px}header{padding:16px 5%}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">رفیقینو 💜</div>
+<a class="back" href="hashtom.html">← بازگشت به هشتم</a>
+</header>
+
+<section class="hero">
+<h1>🛡️ مدیریت پایه هشتم</h1>
+<p>بخش ویژه مدیریت و مسئولان کلاس هشتم</p>
+</section>
+
+<main class="container">
+<section class="panel">
+
+<h2>🔐 ورود مدیران</h2>
+
+<p class="description">
+این بخش برای مدیریت اطلاعیه‌ها و رسیدگی به امور گروه پایه هشتم در نظر گرفته شده است.
+</p>
+
+<div class="warning">
+⚠️ این صفحه فعلاً نسخه نمایشی است. ورود واقعی، تعیین ادمین و دسترسی مدیریتی هنوز فعال نیست. برای امنیت، تعیین مدیران باید از طریق سیستم احراز هویت و پایگاه داده انجام شود.
+</div>
+
+<input type="text" id="username" placeholder="نام کاربری">
+<input type="password" id="password" placeholder="رمز عبور">
+
+<button type="button" onclick="login()">ورود به بخش مدیریت</button>
+
+<div class="status" id="status">
+وضعیت: سیستم ورود واقعی هنوز راه‌اندازی نشده است.
+</div>
+
+</section>
+</main>
+
+<footer>
+<div>رفیقینو؛ یادگیری با طعم دوستی 💜</div>
+<strong>طراح: علی احمدی | ProDesign</strong>
+</footer>
+
+<script>
+function login(){
+const username=document.getElementById('username').value.trim();
+const password=document.getElementById('password').value;
+
+if(!username||!password){
+alert('لطفاً نام کاربری و رمز عبور را وارد کنید.');
+return;
+}
+
+document.getElementById('status').textContent=
+'این نسخه نمایشی است؛ ورود انجام نشد. سیستم احراز هویت امن هنوز فعال نشده است.';
+}
+</script>
+
+</body>
+</html>
